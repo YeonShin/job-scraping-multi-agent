@@ -1,0 +1,1962 @@
+{
+  "version": "2.0.0",
+  "description": "3대 플랫폼 공통 개념 매핑 사전 (roles, career, companyScale, employmentType, locations, remote, domains)",
+  "domains": {
+    "it": {
+      "label": "IT개발·데이터",
+      "saraminMcls": "2",
+      "wantedCategoryId": "518",
+      "jobkoreaStep1": {
+        "id": "duty_step1_10031",
+        "value": "10031",
+        "label": "AI·개발·데이터"
+      }
+    },
+    "planning": {
+      "label": "기획·전략",
+      "saraminMcls": "16",
+      "wantedCategoryId": "507",
+      "jobkoreaStep1": {
+        "id": "duty_step1_10026",
+        "value": "10026",
+        "label": "기획·전략"
+      }
+    },
+    "design": {
+      "label": "디자인",
+      "saraminMcls": "15",
+      "wantedCategoryId": "511",
+      "jobkoreaStep1": {
+        "id": "duty_step1_10032",
+        "value": "10032",
+        "label": "디자인"
+      }
+    },
+    "marketing": {
+      "label": "마케팅·홍보",
+      "saraminMcls": "14",
+      "wantedCategoryId": "523",
+      "jobkoreaStep1": {
+        "id": "duty_step1_10030",
+        "value": "10030",
+        "label": "마케팅·광고·MD"
+      }
+    }
+  },
+  "roles": {
+    "it_all": {
+      "domain": "it",
+      "label": "IT개발·데이터 전체",
+      "defaultJobCategory": "소프트웨어",
+      "aliases": [
+        "it",
+        "it전체",
+        "it개발데이터",
+        "it개발데이터전체",
+        "ai개발데이터",
+        "sw전체",
+        "개발전체",
+        "개발자전체",
+        "소프트웨어전체"
+      ],
+      "saramin": {
+        "cat_mcls": [
+          "2"
+        ],
+        "cat_kewd": []
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": []
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000229",
+          "value": "1000229",
+          "label": "백엔드개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000230",
+          "value": "1000230",
+          "label": "프론트엔드개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000231",
+          "value": "1000231",
+          "label": "웹개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000232",
+          "value": "1000232",
+          "label": "앱개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000233",
+          "value": "1000233",
+          "label": "시스템엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000234",
+          "value": "1000234",
+          "label": "네트워크엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000235",
+          "value": "1000235",
+          "label": "DBA"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000236",
+          "value": "1000236",
+          "label": "데이터엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000237",
+          "value": "1000237",
+          "label": "데이터사이언티스트"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000238",
+          "value": "1000238",
+          "label": "보안엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000239",
+          "value": "1000239",
+          "label": "소프트웨어개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000240",
+          "value": "1000240",
+          "label": "게임개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000241",
+          "value": "1000241",
+          "label": "하드웨어개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000242",
+          "value": "1000242",
+          "label": "AI/ML엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000243",
+          "value": "1000243",
+          "label": "블록체인개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000244",
+          "value": "1000244",
+          "label": "클라우드엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000245",
+          "value": "1000245",
+          "label": "웹퍼블리셔"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000246",
+          "value": "1000246",
+          "label": "IT컨설팅"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000247",
+          "value": "1000247",
+          "label": "QA"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000417",
+          "value": "1000417",
+          "label": "AI/ML연구원"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000418",
+          "value": "1000418",
+          "label": "데이터분석가"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000419",
+          "value": "1000419",
+          "label": "데이터라벨러"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000420",
+          "value": "1000420",
+          "label": "프롬프트엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000421",
+          "value": "1000421",
+          "label": "AI보안전문가"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000422",
+          "value": "1000422",
+          "label": "MLOps엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000423",
+          "value": "1000423",
+          "label": "AI서비스개발자"
+        }
+      ]
+    },
+    "frontend": {
+      "domain": "it",
+      "label": "프론트엔드",
+      "defaultJobCategory": "프론트엔드",
+      "aliases": [
+        "프론트엔드",
+        "프론트",
+        "fe",
+        "front-end",
+        "프론트엔드개발자"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "92"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "669"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000230",
+          "label": "프론트엔드개발자"
+        }
+      ]
+    },
+    "web": {
+      "domain": "it",
+      "label": "웹개발",
+      "defaultJobCategory": "웹개발",
+      "aliases": [
+        "웹개발",
+        "웹개발자",
+        "웹",
+        "web개발"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "87"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "873"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000231",
+          "label": "웹개발자"
+        }
+      ]
+    },
+    "fullstack": {
+      "domain": "it",
+      "label": "풀스택",
+      "defaultJobCategory": "풀스택",
+      "aliases": [
+        "풀스택",
+        "웹풀스택",
+        "풀스택개발자",
+        "full-stack"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "2232",
+          "87",
+          "92"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "873",
+          "669",
+          "895"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000231",
+          "label": "웹개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000230",
+          "label": "프론트엔드개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000229",
+          "label": "백엔드개발자"
+        }
+      ]
+    },
+    "backend": {
+      "domain": "it",
+      "label": "백엔드/서버개발",
+      "defaultJobCategory": "백엔드",
+      "aliases": [
+        "백엔드",
+        "서버",
+        "서버개발",
+        "백엔드개발자",
+        "be",
+        "back-end"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "84"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "872"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000229",
+          "label": "백엔드개발자"
+        }
+      ]
+    },
+    "software": {
+      "domain": "it",
+      "label": "소프트웨어개발",
+      "defaultJobCategory": "소프트웨어",
+      "aliases": [
+        "소프트웨어",
+        "소프트웨어개발자",
+        "sw개발",
+        "sw엔지니어",
+        "응용소프트웨어"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "84",
+          "86",
+          "87",
+          "92",
+          "101",
+          "167"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "10110"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000239",
+          "label": "소프트웨어개발자"
+        }
+      ]
+    },
+    "mobile": {
+      "domain": "it",
+      "label": "모바일/앱개발",
+      "defaultJobCategory": "앱개발",
+      "aliases": [
+        "앱",
+        "앱개발",
+        "앱개발자",
+        "모바일",
+        "모바일앱"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "86"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "677",
+          "678",
+          "10111"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000232",
+          "label": "앱개발자"
+        }
+      ]
+    },
+    "android": {
+      "domain": "it",
+      "label": "안드로이드 개발",
+      "defaultJobCategory": "앱개발",
+      "aliases": [
+        "안드로이드",
+        "aos"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "86",
+          "195"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "677"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000232",
+          "label": "앱개발자"
+        }
+      ]
+    },
+    "ios": {
+      "domain": "it",
+      "label": "iOS 개발",
+      "defaultJobCategory": "앱개발",
+      "aliases": [
+        "아이오에스",
+        "swift개발"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "86",
+          "234"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "678"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000232",
+          "label": "앱개발자"
+        }
+      ]
+    },
+    "cross_platform": {
+      "domain": "it",
+      "label": "크로스플랫폼 앱개발",
+      "defaultJobCategory": "앱개발",
+      "aliases": [
+        "크로스플랫폼",
+        "플러터",
+        "flutter",
+        "reactnative",
+        "react-native",
+        "rn"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "86",
+          "2255",
+          "220",
+          "278"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "10111"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000232",
+          "label": "앱개발자"
+        }
+      ]
+    },
+    "ai_ml": {
+      "domain": "it",
+      "label": "AI/머신러닝",
+      "defaultJobCategory": "AI/ML",
+      "aliases": [
+        "ai",
+        "인공지능",
+        "머신러닝",
+        "딥러닝",
+        "ml",
+        "llm",
+        "ai엔지니어",
+        "ai개발자"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "181",
+          "109",
+          "108",
+          "160",
+          "133"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "1634",
+          "10808",
+          "10805"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000242",
+          "label": "AI/ML엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000423",
+          "label": "AI서비스개발자"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000417",
+          "label": "AI/ML연구원"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000422",
+          "label": "MLOps엔지니어"
+        }
+      ]
+    },
+    "data_engineer": {
+      "domain": "it",
+      "label": "데이터 엔지니어",
+      "defaultJobCategory": "데이터 엔지니어",
+      "aliases": [
+        "데이터엔지니어",
+        "빅데이터",
+        "빅데이터엔지니어",
+        "de"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "83",
+          "116"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "655",
+          "1025"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000236",
+          "label": "데이터엔지니어"
+        }
+      ]
+    },
+    "data_scientist": {
+      "domain": "it",
+      "label": "데이터 사이언티스트",
+      "defaultJobCategory": "데이터",
+      "aliases": [
+        "데이터사이언티스트",
+        "ds",
+        "데이터과학"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "2248"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "1024"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000237",
+          "label": "데이터사이언티스트"
+        }
+      ]
+    },
+    "data_analyst": {
+      "domain": "it",
+      "label": "데이터 분석가 / BI",
+      "defaultJobCategory": "데이터 분석가",
+      "aliases": [
+        "데이터분석",
+        "데이터분석가",
+        "da",
+        "bi",
+        "bi엔지니어"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "82",
+          "2246"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "1022"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000418",
+          "label": "데이터분석가"
+        }
+      ]
+    },
+    "dba": {
+      "domain": "it",
+      "label": "DBA (데이터베이스)",
+      "defaultJobCategory": "DBA",
+      "aliases": [
+        "데이터베이스",
+        "db관리자"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "95"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "10231"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000235",
+          "label": "DBA"
+        }
+      ]
+    },
+    "devops_cloud": {
+      "domain": "it",
+      "label": "클라우드 / DevOps / 인프라",
+      "defaultJobCategory": "클라우드/DevOps",
+      "aliases": [
+        "데브옵스",
+        "devops",
+        "클라우드",
+        "클라우드엔지니어",
+        "인프라",
+        "sre"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "146",
+          "136",
+          "127"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "674"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000244",
+          "label": "클라우드엔지니어"
+        }
+      ]
+    },
+    "system_network": {
+      "domain": "it",
+      "label": "시스템 / 네트워크 엔지니어",
+      "defaultJobCategory": "시스템엔지니어",
+      "aliases": [
+        "시스템",
+        "시스템엔지니어",
+        "se",
+        "네트워크",
+        "네트워크엔지니어",
+        "서버관리"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "100",
+          "104"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "665"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000233",
+          "label": "시스템엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000234",
+          "label": "네트워크엔지니어"
+        }
+      ]
+    },
+    "security": {
+      "domain": "it",
+      "label": "정보보안 / 보안엔지니어",
+      "defaultJobCategory": "정보보안",
+      "aliases": [
+        "보안",
+        "정보보안",
+        "보안엔지니어"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "90",
+          "2239",
+          "85",
+          "111"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "665",
+          "10110"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000238",
+          "label": "보안엔지니어"
+        },
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000421",
+          "label": "AI보안전문가"
+        }
+      ]
+    },
+    "qa": {
+      "domain": "it",
+      "label": "QA / 테스터",
+      "defaultJobCategory": "QA",
+      "aliases": [
+        "테스터",
+        "품질관리",
+        "sqa",
+        "테스트엔지니어"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "99",
+          "2229"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "676"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000247",
+          "label": "QA"
+        }
+      ]
+    },
+    "game": {
+      "domain": "it",
+      "label": "게임 개발",
+      "defaultJobCategory": "게임개발",
+      "aliases": [
+        "게임",
+        "게임개발",
+        "게임개발자",
+        "게임클라이언트",
+        "유니티",
+        "언리얼"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "80",
+          "304",
+          "306"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "898",
+          "900",
+          "10112"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000240",
+          "label": "게임개발자"
+        }
+      ]
+    },
+    "embedded_hw": {
+      "domain": "it",
+      "label": "임베디드 / 펌웨어 / 하드웨어",
+      "defaultJobCategory": "임베디드",
+      "aliases": [
+        "임베디드",
+        "펌웨어",
+        "하드웨어",
+        "hw",
+        "로봇"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "128",
+          "139",
+          "153"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "658",
+          "672",
+          "900"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000241",
+          "label": "하드웨어개발자"
+        }
+      ]
+    },
+    "blockchain": {
+      "domain": "it",
+      "label": "블록체인 개발",
+      "defaultJobCategory": "소프트웨어",
+      "aliases": [
+        "블록체인",
+        "웹3",
+        "web3"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "115"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "1027"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000243",
+          "label": "블록체인개발자"
+        }
+      ]
+    },
+    "pm_po": {
+      "domain": "it",
+      "label": "개발PM / 프로덕트 매니저",
+      "defaultJobCategory": "PM/기획",
+      "aliases": [
+        "개발pm",
+        "pm",
+        "po",
+        "프로덕트매니저",
+        "서비스기획",
+        "웹기획"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "2247"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "876",
+          "877"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10026",
+          "step1Label": "기획·전략",
+          "id": "duty_step2_1000188",
+          "label": "PL·PM·PO"
+        },
+        {
+          "step1Id": "duty_step1_10026",
+          "step1Label": "기획·전략",
+          "id": "duty_step2_1000186",
+          "label": "웹기획"
+        }
+      ]
+    },
+    "erp_consulting": {
+      "domain": "it",
+      "label": "IT컨설팅 / SI / ERP",
+      "defaultJobCategory": "소프트웨어",
+      "aliases": [
+        "si",
+        "si개발",
+        "erp",
+        "sap",
+        "it컨설팅",
+        "솔루션"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "101",
+          "98",
+          "102",
+          "149"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "10230",
+          "1026"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000246",
+          "label": "IT컨설팅"
+        }
+      ]
+    },
+    "publisher": {
+      "domain": "it",
+      "label": "웹퍼블리셔",
+      "defaultJobCategory": "퍼블리셔",
+      "aliases": [
+        "퍼블리셔",
+        "웹퍼블리셔",
+        "마크업"
+      ],
+      "saramin": {
+        "cat_kewd": [
+          "91"
+        ]
+      },
+      "wanted": {
+        "categoryId": "518",
+        "selected": [
+          "939"
+        ]
+      },
+      "jobkorea": [
+        {
+          "step1Id": "duty_step1_10031",
+          "step1Label": "AI·개발·데이터",
+          "id": "duty_step2_1000245",
+          "label": "웹퍼블리셔"
+        }
+      ]
+    }
+  },
+  "career": {
+    "entry": {
+      "label": "신입 (경력무관/신입·경력 포함)",
+      "aliases": [
+        "신입",
+        "신입만",
+        "주니어신입",
+        "0년"
+      ],
+      "allowedNotionLevels": [
+        "신입",
+        "경력무관",
+        "신입/경력"
+      ],
+      "rejectMinExperience": true,
+      "saramin": [
+        "exp_cd=1"
+      ],
+      "wanted": [
+        "years=0"
+      ],
+      "jobkorea": [
+        {
+          "id": "career1",
+          "label": "신입"
+        }
+      ]
+    },
+    "any": {
+      "label": "신입 + 경력무관 전체",
+      "aliases": [
+        "경력무관",
+        "무관"
+      ],
+      "allowedNotionLevels": [
+        "신입",
+        "경력무관",
+        "신입/경력"
+      ],
+      "rejectMinExperience": true,
+      "saramin": [
+        "exp_cd=1",
+        "exp_none=y"
+      ],
+      "wanted": [
+        "years=0"
+      ],
+      "jobkorea": [
+        {
+          "id": "career1",
+          "label": "신입"
+        },
+        {
+          "id": "career8",
+          "label": "경력무관"
+        }
+      ]
+    },
+    "junior_1_3": {
+      "label": "신입~3년차 주니어",
+      "aliases": [
+        "주니어",
+        "1~3년",
+        "3년이하",
+        "3년미만"
+      ],
+      "allowedNotionLevels": [
+        "신입",
+        "경력무관",
+        "신입/경력",
+        "3년 미만",
+        "1년+",
+        "5년이하 (신입가능)"
+      ],
+      "rejectMinExperience": false,
+      "maxExperienceYears": 3,
+      "saramin": [
+        "exp_cd=1,2",
+        "exp_max=3"
+      ],
+      "wanted": [
+        "years=0",
+        "years=3"
+      ],
+      "jobkorea": [
+        {
+          "id": "career1",
+          "label": "신입"
+        },
+        {
+          "id": "career2",
+          "label": "1~3년"
+        }
+      ]
+    }
+  },
+  "companyScale": {
+    "large": {
+      "label": "대기업 (그룹사·매출1000대 포함)",
+      "aliases": [
+        "대기업",
+        "그룹사",
+        "30대그룹사",
+        "1000대기업",
+        "대기업계열사"
+      ],
+      "notionScales": [
+        "대기업",
+        "대기업계열사"
+      ],
+      "saramin": [
+        "scale001",
+        "scale002"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype1",
+          "label": "대기업"
+        },
+        {
+          "id": "cotype2",
+          "label": "30대그룹사"
+        },
+        {
+          "id": "cotype3",
+          "label": "매출1000대기업"
+        }
+      ]
+    },
+    "midsize": {
+      "label": "중견기업",
+      "aliases": [
+        "중견",
+        "중견기업"
+      ],
+      "notionScales": [
+        "중견기업"
+      ],
+      "saramin": [
+        "scale003"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype4",
+          "label": "중견기업"
+        }
+      ]
+    },
+    "small": {
+      "label": "중소·강소기업",
+      "aliases": [
+        "중소",
+        "중소기업"
+      ],
+      "notionScales": [
+        "중소기업",
+        "코스닥 상장 중소"
+      ],
+      "saramin": [
+        "scale004"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype5",
+          "label": "강소기업"
+        },
+        {
+          "id": "cotype15",
+          "label": "중소기업"
+        }
+      ]
+    },
+    "startup": {
+      "label": "스타트업·벤처기업",
+      "aliases": [
+        "스타트업",
+        "벤처",
+        "벤처기업"
+      ],
+      "notionScales": [
+        "스타트업",
+        "벤처기업"
+      ],
+      "saramin": [
+        "scale005"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype7",
+          "label": "벤처기업"
+        }
+      ]
+    },
+    "public": {
+      "label": "공기업·공공기관",
+      "aliases": [
+        "공기업",
+        "공사",
+        "공공기관"
+      ],
+      "notionScales": [
+        "공기업"
+      ],
+      "saramin": [
+        "public"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype8",
+          "label": "공공기관·공기업"
+        }
+      ]
+    },
+    "foreign": {
+      "label": "외국계기업",
+      "aliases": [
+        "외국계",
+        "외국계기업",
+        "글로벌기업"
+      ],
+      "notionScales": [
+        "외국계기업"
+      ],
+      "saramin": [
+        "foreign"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype6",
+          "label": "외국계기업"
+        }
+      ]
+    },
+    "listed": {
+      "label": "상장기업 (코스피·코스닥)",
+      "aliases": [
+        "상장사",
+        "상장기업"
+      ],
+      "notionScales": [
+        "대기업",
+        "중견기업",
+        "코스닥 상장 중소"
+      ],
+      "saramin": [
+        "kospi",
+        "kosdaq"
+      ],
+      "wanted": null,
+      "jobkorea": [
+        {
+          "id": "cotype11",
+          "label": "코스피상장"
+        },
+        {
+          "id": "cotype12",
+          "label": "코스닥상장"
+        }
+      ]
+    }
+  },
+  "employmentType": {
+    "regular": {
+      "label": "정규직",
+      "aliases": [
+        "정규직",
+        "정규"
+      ],
+      "notionTypes": [
+        "정규직"
+      ],
+      "saramin": [
+        "1"
+      ],
+      "wanted": [
+        "job.employment_type.regular"
+      ],
+      "jobkorea": [
+        {
+          "id": "jobtype1",
+          "label": "정규직"
+        }
+      ]
+    },
+    "intern": {
+      "label": "인턴직 (채용연계·전환형·체험형 포함)",
+      "aliases": [
+        "인턴",
+        "인턴십",
+        "전환형인턴",
+        "채용연계형인턴",
+        "체험형인턴"
+      ],
+      "notionTypes": [
+        "인턴",
+        "전환형 인턴",
+        "채용연계형 인턴",
+        "체험형 인턴",
+        "일경험"
+      ],
+      "saramin": [
+        "4"
+      ],
+      "wanted": [
+        "job.employment_type.intern"
+      ],
+      "jobkorea": [
+        {
+          "id": "jobtype3",
+          "label": "인턴"
+        }
+      ]
+    },
+    "contract": {
+      "label": "계약직",
+      "aliases": [
+        "계약직",
+        "계약"
+      ],
+      "notionTypes": [
+        "계약직"
+      ],
+      "saramin": [
+        "2"
+      ],
+      "wanted": [
+        "job.employment_type.contract"
+      ],
+      "jobkorea": [
+        {
+          "id": "jobtype2",
+          "label": "계약직"
+        }
+      ]
+    },
+    "military": {
+      "label": "병역특례 (산업기능·전문연구요원)",
+      "aliases": [
+        "병역특례",
+        "병특",
+        "산업기능요원",
+        "전문연구요원"
+      ],
+      "notionTypes": [
+        "정규직",
+        "계약직"
+      ],
+      "saramin": [
+        "3"
+      ],
+      "wantedAltApply": [
+        "job.additional_apply_type.alternative_military"
+      ],
+      "jobkorea": [
+        {
+          "id": "jobtype9",
+          "label": "병역특례"
+        }
+      ]
+    }
+  },
+  "locations": {
+    "all": {
+      "label": "전국 (근무지역 무관)",
+      "aliases": [
+        "전국",
+        "지역무관",
+        "무관"
+      ],
+      "saramin": {},
+      "wanted": [
+        "all"
+      ],
+      "jobkorea": []
+    },
+    "seoul": {
+      "label": "서울 전체",
+      "aliases": [
+        "서울",
+        "서울시",
+        "서울전체"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "101000"
+        ]
+      },
+      "wanted": [
+        "seoul.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I000",
+          "label": "서울 전체"
+        }
+      ]
+    },
+    "gyeonggi": {
+      "label": "경기 전체",
+      "aliases": [
+        "경기",
+        "경기도",
+        "경기전체"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "102000"
+        ]
+      },
+      "wanted": [
+        "gyeonggi.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_B000",
+          "step1Label": "경기",
+          "districtValue": "B000",
+          "label": "경기 전체"
+        }
+      ]
+    },
+    "incheon": {
+      "label": "인천",
+      "aliases": [
+        "인천",
+        "인천시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "108000"
+        ]
+      },
+      "wanted": [
+        "incheon.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_K000",
+          "step1Label": "인천",
+          "districtValue": "K000",
+          "label": "인천 전체"
+        }
+      ]
+    },
+    "daejeon": {
+      "label": "대전",
+      "aliases": [
+        "대전",
+        "대전시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "105000"
+        ]
+      },
+      "wanted": [
+        "daejeon.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_G000",
+          "step1Label": "대전",
+          "districtValue": "G000",
+          "label": "대전 전체"
+        }
+      ]
+    },
+    "busan": {
+      "label": "부산",
+      "aliases": [
+        "부산",
+        "부산시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "106000"
+        ]
+      },
+      "wanted": [
+        "busan.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_H000",
+          "step1Label": "부산",
+          "districtValue": "H000",
+          "label": "부산 전체"
+        }
+      ]
+    },
+    "daegu": {
+      "label": "대구",
+      "aliases": [
+        "대구",
+        "대구시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "104000"
+        ]
+      },
+      "wanted": [
+        "daegu.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_F000",
+          "step1Label": "대구",
+          "districtValue": "F000",
+          "label": "대구 전체"
+        }
+      ]
+    },
+    "gwangju": {
+      "label": "광주·전남",
+      "aliases": [
+        "광주",
+        "광주시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "112000"
+        ]
+      },
+      "wanted": [
+        "gwangju.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_L000",
+          "step1Label": "전남광주",
+          "districtValue": "L000",
+          "label": "전남광주 전체"
+        }
+      ]
+    },
+    "ulsan": {
+      "label": "울산",
+      "aliases": [
+        "울산",
+        "울산시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "107000"
+        ]
+      },
+      "wanted": [
+        "ulsan.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_J000",
+          "step1Label": "울산",
+          "districtValue": "J000",
+          "label": "울산 전체"
+        }
+      ]
+    },
+    "sejong": {
+      "label": "세종",
+      "aliases": [
+        "세종",
+        "세종시"
+      ],
+      "saramin": {
+        "loc_mcd": [
+          "118000"
+        ]
+      },
+      "wanted": [
+        "sejong.all"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_1000",
+          "step1Label": "세종",
+          "districtValue": "1000",
+          "label": "세종 전체"
+        }
+      ]
+    },
+    "gangnam": {
+      "label": "강남·서초",
+      "aliases": [
+        "강남",
+        "강남구",
+        "서초",
+        "서초구",
+        "테헤란로",
+        "역삼",
+        "선릉"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "101010",
+          "101150"
+        ]
+      },
+      "wanted": [
+        "seoul.gangnam-gu",
+        "seoul.seocho-gu"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I010",
+          "label": "강남구"
+        },
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I150",
+          "label": "서초구"
+        }
+      ]
+    },
+    "songpa": {
+      "label": "송파·잠실",
+      "aliases": [
+        "송파",
+        "송파구",
+        "잠실"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "101180"
+        ]
+      },
+      "wanted": [
+        "seoul.songpa-gu"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I180",
+          "label": "송파구"
+        }
+      ]
+    },
+    "seongsu": {
+      "label": "성동·성수",
+      "aliases": [
+        "성수",
+        "성동",
+        "성동구",
+        "왕십리"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "101160"
+        ]
+      },
+      "wanted": [
+        "seoul.seongdong-gu"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I160",
+          "label": "성동구"
+        }
+      ]
+    },
+    "guro_gasan": {
+      "label": "구로·가산 디지털단지",
+      "aliases": [
+        "구로",
+        "구로구",
+        "가산",
+        "금천",
+        "금천구",
+        "구디",
+        "가디"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "101070",
+          "101080"
+        ]
+      },
+      "wanted": [
+        "seoul.guro-gu",
+        "seoul.geumcheon-gu"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I070",
+          "label": "구로구"
+        },
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I080",
+          "label": "금천구"
+        }
+      ]
+    },
+    "mapo": {
+      "label": "마포·상암·홍대",
+      "aliases": [
+        "마포",
+        "마포구",
+        "상암",
+        "홍대",
+        "합정"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "101130"
+        ]
+      },
+      "wanted": [
+        "seoul.mapo-gu"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I130",
+          "label": "마포구"
+        }
+      ]
+    },
+    "yeouido": {
+      "label": "영등포·여의도",
+      "aliases": [
+        "여의도",
+        "영등포",
+        "영등포구"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "101200"
+        ]
+      },
+      "wanted": [
+        "seoul.yeongdeungpo-gu"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_I000",
+          "step1Label": "서울",
+          "districtValue": "I200",
+          "label": "영등포구"
+        }
+      ]
+    },
+    "pangyo": {
+      "label": "성남·판교·분당",
+      "aliases": [
+        "판교",
+        "분당",
+        "분당구",
+        "성남",
+        "성남시"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "102190",
+          "102200"
+        ]
+      },
+      "wanted": [
+        "gyeonggi.seongnam-si"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_B000",
+          "step1Label": "경기",
+          "districtValue": "B150",
+          "label": "성남시 분당구"
+        },
+        {
+          "step1Id": "local_step1_B000",
+          "step1Label": "경기",
+          "districtValue": "B160",
+          "label": "성남시 수정구"
+        }
+      ]
+    },
+    "suwon": {
+      "label": "수원·광교",
+      "aliases": [
+        "수원",
+        "수원시",
+        "광교",
+        "영통"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "102220",
+          "102240"
+        ]
+      },
+      "wanted": [
+        "gyeonggi.suwon-si"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_B000",
+          "step1Label": "경기",
+          "districtValue": "B201",
+          "label": "수원시 영통구"
+        }
+      ]
+    },
+    "hwaseong": {
+      "label": "화성·동탄",
+      "aliases": [
+        "화성",
+        "화성시",
+        "동탄"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "102510",
+          "102520"
+        ]
+      },
+      "wanted": [
+        "gyeonggi.hwaseong-si"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_B000",
+          "step1Label": "경기",
+          "districtValue": "B390",
+          "label": "화성시 동탄구"
+        }
+      ]
+    },
+    "gwacheon": {
+      "label": "과천",
+      "aliases": [
+        "과천",
+        "과천시"
+      ],
+      "saramin": {
+        "loc_cd": [
+          "102060"
+        ]
+      },
+      "wanted": [
+        "gyeonggi.gwacheon-si"
+      ],
+      "jobkorea": [
+        {
+          "step1Id": "local_step1_B000",
+          "step1Label": "경기",
+          "districtValue": "B040",
+          "label": "과천시"
+        }
+      ]
+    }
+  },
+  "remote": {
+    "saramin": "work_type=1",
+    "wantedUserTags": [
+      "9982",
+      "9983"
+    ],
+    "jobkoreaKeywordHint": "재택"
+  }
+}

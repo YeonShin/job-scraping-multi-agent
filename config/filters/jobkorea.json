@@ -1,0 +1,1067 @@
+{
+  "site": "jobkorea",
+  "description": "잡코리아(Jobkorea) 전용 엔드포인트 및 UI 셀렉터·소분류 카탈로그",
+  "endpoint": {
+    "baseUrl": "https://www.jobkorea.co.kr/recruit/joblist?menucode=duty",
+    "searchButtonSelector": "#dev-btn-search",
+    "sortSelector": "#orderTab",
+    "sortValue": "2",
+    "sortLabel": "등록일순"
+  },
+  "duty_step1": {
+    "duty_step1_10026": {
+      "value": "10026",
+      "label": "기획·전략"
+    },
+    "duty_step1_10027": {
+      "value": "10027",
+      "label": "법무·사무·총무"
+    },
+    "duty_step1_10028": {
+      "value": "10028",
+      "label": "인사·HR"
+    },
+    "duty_step1_10029": {
+      "value": "10029",
+      "label": "회계·세무"
+    },
+    "duty_step1_10030": {
+      "value": "10030",
+      "label": "마케팅·광고·MD"
+    },
+    "duty_step1_10031": {
+      "value": "10031",
+      "label": "AI·개발·데이터"
+    },
+    "duty_step1_10032": {
+      "value": "10032",
+      "label": "디자인"
+    },
+    "duty_step1_10033": {
+      "value": "10033",
+      "label": "물류·무역"
+    },
+    "duty_step1_10034": {
+      "value": "10034",
+      "label": "운전·운송·배송"
+    },
+    "duty_step1_10035": {
+      "value": "10035",
+      "label": "영업"
+    },
+    "duty_step1_10036": {
+      "value": "10036",
+      "label": "고객상담·TM"
+    },
+    "duty_step1_10037": {
+      "value": "10037",
+      "label": "금융·보험"
+    },
+    "duty_step1_10038": {
+      "value": "10038",
+      "label": "식·음료"
+    },
+    "duty_step1_10039": {
+      "value": "10039",
+      "label": "고객서비스·리테일"
+    },
+    "duty_step1_10040": {
+      "value": "10040",
+      "label": "엔지니어링·설계"
+    },
+    "duty_step1_10041": {
+      "value": "10041",
+      "label": "제조·생산"
+    },
+    "duty_step1_10042": {
+      "value": "10042",
+      "label": "교육"
+    },
+    "duty_step1_10043": {
+      "value": "10043",
+      "label": "건축·시설"
+    },
+    "duty_step1_10044": {
+      "value": "10044",
+      "label": "의료·바이오"
+    },
+    "duty_step1_10045": {
+      "value": "10045",
+      "label": "미디어·문화·스포츠"
+    },
+    "duty_step1_10046": {
+      "value": "10046",
+      "label": "공공·복지"
+    }
+  },
+  "duty_it_step2": {
+    "duty_step2_1000229": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000229",
+      "value": "1000229",
+      "label": "백엔드개발자"
+    },
+    "duty_step2_1000230": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000230",
+      "value": "1000230",
+      "label": "프론트엔드개발자"
+    },
+    "duty_step2_1000231": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000231",
+      "value": "1000231",
+      "label": "웹개발자"
+    },
+    "duty_step2_1000232": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000232",
+      "value": "1000232",
+      "label": "앱개발자"
+    },
+    "duty_step2_1000233": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000233",
+      "value": "1000233",
+      "label": "시스템엔지니어"
+    },
+    "duty_step2_1000234": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000234",
+      "value": "1000234",
+      "label": "네트워크엔지니어"
+    },
+    "duty_step2_1000235": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000235",
+      "value": "1000235",
+      "label": "DBA"
+    },
+    "duty_step2_1000236": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000236",
+      "value": "1000236",
+      "label": "데이터엔지니어"
+    },
+    "duty_step2_1000237": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000237",
+      "value": "1000237",
+      "label": "데이터사이언티스트"
+    },
+    "duty_step2_1000238": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000238",
+      "value": "1000238",
+      "label": "보안엔지니어"
+    },
+    "duty_step2_1000239": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000239",
+      "value": "1000239",
+      "label": "소프트웨어개발자"
+    },
+    "duty_step2_1000240": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000240",
+      "value": "1000240",
+      "label": "게임개발자"
+    },
+    "duty_step2_1000241": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000241",
+      "value": "1000241",
+      "label": "하드웨어개발자"
+    },
+    "duty_step2_1000242": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000242",
+      "value": "1000242",
+      "label": "AI/ML엔지니어"
+    },
+    "duty_step2_1000243": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000243",
+      "value": "1000243",
+      "label": "블록체인개발자"
+    },
+    "duty_step2_1000244": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000244",
+      "value": "1000244",
+      "label": "클라우드엔지니어"
+    },
+    "duty_step2_1000245": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000245",
+      "value": "1000245",
+      "label": "웹퍼블리셔"
+    },
+    "duty_step2_1000246": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000246",
+      "value": "1000246",
+      "label": "IT컨설팅"
+    },
+    "duty_step2_1000247": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000247",
+      "value": "1000247",
+      "label": "QA"
+    },
+    "duty_step2_1000417": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000417",
+      "value": "1000417",
+      "label": "AI/ML연구원"
+    },
+    "duty_step2_1000418": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000418",
+      "value": "1000418",
+      "label": "데이터분석가"
+    },
+    "duty_step2_1000419": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000419",
+      "value": "1000419",
+      "label": "데이터라벨러"
+    },
+    "duty_step2_1000420": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000420",
+      "value": "1000420",
+      "label": "프롬프트엔지니어"
+    },
+    "duty_step2_1000421": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000421",
+      "value": "1000421",
+      "label": "AI보안전문가"
+    },
+    "duty_step2_1000422": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000422",
+      "value": "1000422",
+      "label": "MLOps엔지니어"
+    },
+    "duty_step2_1000423": {
+      "step1Id": "duty_step1_10031",
+      "step1Label": "AI·개발·데이터",
+      "id": "duty_step2_1000423",
+      "value": "1000423",
+      "label": "AI서비스개발자"
+    }
+  },
+  "duty_planning_step2": {
+    "duty_step2_1000185": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000185",
+      "value": "1000185",
+      "label": "경영·비즈니스기획"
+    },
+    "duty_step2_1000186": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000186",
+      "value": "1000186",
+      "label": "웹기획"
+    },
+    "duty_step2_1000187": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000187",
+      "value": "1000187",
+      "label": "마케팅기획"
+    },
+    "duty_step2_1000188": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000188",
+      "value": "1000188",
+      "label": "PL·PM·PO"
+    },
+    "duty_step2_1000189": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000189",
+      "value": "1000189",
+      "label": "컨설턴트"
+    },
+    "duty_step2_1000190": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000190",
+      "value": "1000190",
+      "label": "CEO·COO·CTO"
+    },
+    "duty_step2_1000414": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000414",
+      "value": "1000414",
+      "label": "AI기획자"
+    },
+    "duty_step2_1000415": {
+      "step1Id": "duty_step1_10026",
+      "step1Label": "기획·전략",
+      "id": "duty_step2_1000415",
+      "value": "1000415",
+      "label": "AI사업전략"
+    }
+  },
+  "cotype": {
+    "cotype1": {
+      "id": "cotype1",
+      "value": "1",
+      "label": "대기업"
+    },
+    "cotype2": {
+      "id": "cotype2",
+      "value": "2",
+      "label": "30대그룹사"
+    },
+    "cotype3": {
+      "id": "cotype3",
+      "value": "3",
+      "label": "매출1000대기업"
+    },
+    "cotype4": {
+      "id": "cotype4",
+      "value": "4",
+      "label": "중견기업"
+    },
+    "cotype5": {
+      "id": "cotype5",
+      "value": "5",
+      "label": "강소기업"
+    },
+    "cotype6": {
+      "id": "cotype6",
+      "value": "6",
+      "label": "외국계기업"
+    },
+    "cotype15": {
+      "id": "cotype15",
+      "value": "15",
+      "label": "중소기업"
+    },
+    "cotype7": {
+      "id": "cotype7",
+      "value": "7",
+      "label": "벤처기업"
+    },
+    "cotype8": {
+      "id": "cotype8",
+      "value": "8",
+      "label": "공공기관·공기업"
+    },
+    "cotype9": {
+      "id": "cotype9",
+      "value": "9",
+      "label": "비영리단체·협회재단"
+    },
+    "cotype10": {
+      "id": "cotype10",
+      "value": "10",
+      "label": "외국기관·단체"
+    },
+    "cotype11": {
+      "id": "cotype11",
+      "value": "11",
+      "label": "코스피상장"
+    },
+    "cotype12": {
+      "id": "cotype12",
+      "value": "12",
+      "label": "코스닥상장"
+    },
+    "cotype13": {
+      "id": "cotype13",
+      "value": "13",
+      "label": "코넥스상장"
+    },
+    "cotype14": {
+      "id": "cotype14",
+      "value": "14",
+      "label": "해외상장"
+    }
+  },
+  "jobtype": {
+    "jobtype1": {
+      "id": "jobtype1",
+      "value": "1",
+      "label": "정규직"
+    },
+    "jobtype2": {
+      "id": "jobtype2",
+      "value": "2",
+      "label": "계약직"
+    },
+    "jobtype3": {
+      "id": "jobtype3",
+      "value": "3",
+      "label": "인턴"
+    },
+    "jobtype4": {
+      "id": "jobtype4",
+      "value": "4",
+      "label": "파견직"
+    },
+    "jobtype5": {
+      "id": "jobtype5",
+      "value": "5",
+      "label": "도급"
+    },
+    "jobtype6": {
+      "id": "jobtype6",
+      "value": "6",
+      "label": "프리랜서"
+    },
+    "jobtype7": {
+      "id": "jobtype7",
+      "value": "7",
+      "label": "아르바이트"
+    },
+    "jobtype8": {
+      "id": "jobtype8",
+      "value": "8",
+      "label": "연수생/교육생"
+    },
+    "jobtype9": {
+      "id": "jobtype9",
+      "value": "9",
+      "label": "병역특례"
+    },
+    "jobtype10": {
+      "id": "jobtype10",
+      "value": "10",
+      "label": "위촉직/개인사업자"
+    }
+  },
+  "career": {
+    "career1": {
+      "id": "career1",
+      "value": "1",
+      "label": "신입"
+    },
+    "career2": {
+      "id": "career2",
+      "value": "2",
+      "label": "1~3년"
+    },
+    "career3": {
+      "id": "career3",
+      "value": "3",
+      "label": "4~6년"
+    },
+    "career4": {
+      "id": "career4",
+      "value": "4",
+      "label": "7~9년"
+    },
+    "career5": {
+      "id": "career5",
+      "value": "5",
+      "label": "10~15년"
+    },
+    "career6": {
+      "id": "career6",
+      "value": "6",
+      "label": "16~20년"
+    },
+    "career7": {
+      "id": "career7",
+      "value": "7",
+      "label": "21년 이상"
+    },
+    "career8": {
+      "id": "career8",
+      "value": "8",
+      "label": "경력무관"
+    }
+  },
+  "edu": {
+    "edu5": {
+      "id": "edu5",
+      "value": "5",
+      "label": "대학교졸업(4년)"
+    },
+    "edu4": {
+      "id": "edu4",
+      "value": "4",
+      "label": "대학졸업(2,3년)"
+    },
+    "edu6": {
+      "id": "edu6",
+      "value": "6",
+      "label": "대학원 석사졸업"
+    },
+    "edu7": {
+      "id": "edu7",
+      "value": "7",
+      "label": "대학원 박사졸업"
+    },
+    "edu3": {
+      "id": "edu3",
+      "value": "3",
+      "label": "고등학교졸업"
+    },
+    "edu0": {
+      "id": "edu0",
+      "value": "0",
+      "label": "학력무관"
+    }
+  },
+  "locations": {
+    "step1": {
+      "1000": {
+        "step1Id": "local_step1_1000",
+        "value": "1000",
+        "label": "세종"
+      },
+      "I000": {
+        "step1Id": "local_step1_I000",
+        "value": "I000",
+        "label": "서울"
+      },
+      "B000": {
+        "step1Id": "local_step1_B000",
+        "value": "B000",
+        "label": "경기"
+      },
+      "K000": {
+        "step1Id": "local_step1_K000",
+        "value": "K000",
+        "label": "인천"
+      },
+      "G000": {
+        "step1Id": "local_step1_G000",
+        "value": "G000",
+        "label": "대전"
+      },
+      "O000": {
+        "step1Id": "local_step1_O000",
+        "value": "O000",
+        "label": "충남"
+      },
+      "P000": {
+        "step1Id": "local_step1_P000",
+        "value": "P000",
+        "label": "충북"
+      },
+      "L000": {
+        "step1Id": "local_step1_L000",
+        "value": "L000",
+        "label": "전남광주"
+      },
+      "M000": {
+        "step1Id": "local_step1_M000",
+        "value": "M000",
+        "label": "전북"
+      },
+      "F000": {
+        "step1Id": "local_step1_F000",
+        "value": "F000",
+        "label": "대구"
+      },
+      "D000": {
+        "step1Id": "local_step1_D000",
+        "value": "D000",
+        "label": "경북"
+      },
+      "H000": {
+        "step1Id": "local_step1_H000",
+        "value": "H000",
+        "label": "부산"
+      },
+      "J000": {
+        "step1Id": "local_step1_J000",
+        "value": "J000",
+        "label": "울산"
+      },
+      "C000": {
+        "step1Id": "local_step1_C000",
+        "value": "C000",
+        "label": "경남"
+      },
+      "A000": {
+        "step1Id": "local_step1_A000",
+        "value": "A000",
+        "label": "강원"
+      },
+      "N000": {
+        "step1Id": "local_step1_N000",
+        "value": "N000",
+        "label": "제주"
+      },
+      "Q000": {
+        "step1Id": "local_step1_Q000",
+        "value": "Q000",
+        "label": "전국"
+      }
+    },
+    "seoul_districts": {
+      "I000": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I000",
+        "label": "서울 전체"
+      },
+      "I010": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I010",
+        "label": "서울 강남구"
+      },
+      "I020": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I020",
+        "label": "서울 강동구"
+      },
+      "I030": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I030",
+        "label": "서울 강북구"
+      },
+      "I040": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I040",
+        "label": "서울 강서구"
+      },
+      "I050": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I050",
+        "label": "서울 관악구"
+      },
+      "I060": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I060",
+        "label": "서울 광진구"
+      },
+      "I070": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I070",
+        "label": "서울 구로구"
+      },
+      "I080": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I080",
+        "label": "서울 금천구"
+      },
+      "I090": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I090",
+        "label": "서울 노원구"
+      },
+      "I100": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I100",
+        "label": "서울 도봉구"
+      },
+      "I110": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I110",
+        "label": "서울 동대문구"
+      },
+      "I120": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I120",
+        "label": "서울 동작구"
+      },
+      "I130": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I130",
+        "label": "서울 마포구"
+      },
+      "I140": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I140",
+        "label": "서울 서대문구"
+      },
+      "I150": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I150",
+        "label": "서울 서초구"
+      },
+      "I160": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I160",
+        "label": "서울 성동구"
+      },
+      "I170": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I170",
+        "label": "서울 성북구"
+      },
+      "I180": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I180",
+        "label": "서울 송파구"
+      },
+      "I190": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I190",
+        "label": "서울 양천구"
+      },
+      "I200": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I200",
+        "label": "서울 영등포구"
+      },
+      "I210": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I210",
+        "label": "서울 용산구"
+      },
+      "I220": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I220",
+        "label": "서울 은평구"
+      },
+      "I230": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I230",
+        "label": "서울 종로구"
+      },
+      "I240": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I240",
+        "label": "서울 중구"
+      },
+      "I250": {
+        "step1Id": "local_step1_I000",
+        "step1Label": "서울",
+        "districtValue": "I250",
+        "label": "서울 중랑구"
+      }
+    },
+    "gyeonggi_districts": {
+      "B000": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B000",
+        "label": "경기 전체"
+      },
+      "B010": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B010",
+        "label": "가평군"
+      },
+      "B020": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B020",
+        "label": "고양시 덕양구"
+      },
+      "B030": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B030",
+        "label": "고양시 일산동구"
+      },
+      "B031": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B031",
+        "label": "고양시 일산서구"
+      },
+      "B040": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B040",
+        "label": "과천시"
+      },
+      "B050": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B050",
+        "label": "광명시"
+      },
+      "B060": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B060",
+        "label": "광주시"
+      },
+      "B070": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B070",
+        "label": "구리시"
+      },
+      "B080": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B080",
+        "label": "군포시"
+      },
+      "B090": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B090",
+        "label": "김포시"
+      },
+      "B100": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B100",
+        "label": "남양주시"
+      },
+      "B110": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B110",
+        "label": "동두천시"
+      },
+      "B125": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B125",
+        "label": "부천시"
+      },
+      "B150": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B150",
+        "label": "성남시 분당구"
+      },
+      "B160": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B160",
+        "label": "성남시 수정구"
+      },
+      "B170": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B170",
+        "label": "성남시 중원구"
+      },
+      "B180": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B180",
+        "label": "수원시 권선구"
+      },
+      "B190": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B190",
+        "label": "수원시 장안구"
+      },
+      "B200": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B200",
+        "label": "수원시 팔달구"
+      },
+      "B201": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B201",
+        "label": "수원시 영통구"
+      },
+      "B210": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B210",
+        "label": "시흥시"
+      },
+      "B220": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B220",
+        "label": "안산시 단원구"
+      },
+      "B221": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B221",
+        "label": "안산시 상록구"
+      },
+      "B230": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B230",
+        "label": "안성시"
+      },
+      "B240": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B240",
+        "label": "안양시 동안구"
+      },
+      "B250": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B250",
+        "label": "안양시 만안구"
+      },
+      "B260": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B260",
+        "label": "양주시"
+      },
+      "B270": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B270",
+        "label": "양평군"
+      },
+      "B280": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B280",
+        "label": "여주시"
+      },
+      "B290": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B290",
+        "label": "연천군"
+      },
+      "B300": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B300",
+        "label": "오산시"
+      },
+      "B310": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B310",
+        "label": "용인시 기흥구"
+      },
+      "B311": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B311",
+        "label": "용인시 수지구"
+      },
+      "B312": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B312",
+        "label": "용인시 처인구"
+      },
+      "B320": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B320",
+        "label": "의왕시"
+      },
+      "B330": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B330",
+        "label": "의정부시"
+      },
+      "B340": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B340",
+        "label": "이천시"
+      },
+      "B350": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B350",
+        "label": "파주시"
+      },
+      "B360": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B360",
+        "label": "평택시"
+      },
+      "B370": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B370",
+        "label": "포천시"
+      },
+      "B380": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B380",
+        "label": "하남시"
+      },
+      "B390": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B390",
+        "label": "화성시 동탄구"
+      },
+      "B391": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B391",
+        "label": "화성시 만세구"
+      },
+      "B392": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B392",
+        "label": "화성시 병점구"
+      },
+      "B393": {
+        "step1Id": "local_step1_B000",
+        "step1Label": "경기",
+        "districtValue": "B393",
+        "label": "화성시 효행구"
+      }
+    }
+  }
+}
