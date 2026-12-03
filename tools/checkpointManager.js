@@ -362,6 +362,20 @@ function commitRun(runId, runsDir, checkpointsDir) {
     throw new Error(`실행 디렉터리를 찾을 수 없습니다: ${runDir}`);
   }
 
+  let effectiveCpDir = baseCpDir;
+  const customCfgPath = path.resolve(runDir, 'pipeline_custom.json');
+  if (fs.existsSync(customCfgPath)) {
+    try {
+      const customCfg = JSON.parse(fs.readFileSync(customCfgPath, 'utf8'));
+      if (customCfg.ephemeral) {
+        return { committed: [], skipped: [{ dirName: '*', reason: 'EPHEMERAL_RUN' }] };
+      }
+      if (!checkpointsDir && customCfg.checkpointsDir) {
+        effectiveCpDir = path.resolve(customCfg.checkpointsDir);
+      }
+    } catch (e) {}
+  }
+
   const publishResultPath = path.resolve(runDir, 'publish_result.json');
   if (!fs.existsSync(publishResultPath)) {
     throw new Error(`[Checkpoint] commit 실패: ${runId}에 publish_result.json이 없습니다.`);
@@ -405,7 +419,7 @@ function commitRun(runId, runsDir, checkpointsDir) {
         continue;
       }
 
-      const siteDir = path.resolve(baseCpDir, site);
+      const siteDir = path.resolve(effectiveCpDir, site);
       fs.mkdirSync(siteDir, { recursive: true });
       const targetFile = path.resolve(siteDir, `${track}.json`);
 

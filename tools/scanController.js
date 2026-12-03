@@ -121,14 +121,19 @@ function step(options = {}) {
     throw new Error('runId, site, track 은 필수 매개변수입니다.');
   }
 
-  const config = loadConfig(configPath);
+  const baseRunsDir = runsDir ? path.resolve(runsDir) : path.resolve(DATA_DIR, 'runs');
+  const runCustomConfigPath = path.resolve(baseRunsDir, runId, 'pipeline_custom.json');
+  const effectiveConfigPath = configPath || (fs.existsSync(runCustomConfigPath) ? runCustomConfigPath : undefined);
+
+  const config = loadConfig(effectiveConfigPath);
   const windowSize = config.windowSize || 3;
   const maxQueuedPerTrack = config.maxQueuedPerTrack || 300;
   const maxPagesPerTrack = config.maxPagesPerTrack || 150;
   const maxPhase2Pages = config.maxPhase2Pages || 100;
   const jumpEnabled = (config.jumpEnabled && config.jumpEnabled[site] === true);
+  const isEphemeral = Boolean(config.ephemeral);
+  const effectiveCheckpointsDir = checkpointsDir || config.checkpointsDir || null;
 
-  const baseRunsDir = runsDir ? path.resolve(runsDir) : path.resolve(DATA_DIR, 'runs');
   const trackDir = path.resolve(baseRunsDir, runId, `${site}_${track}`);
   fs.mkdirSync(trackDir, { recursive: true });
 
@@ -155,15 +160,17 @@ function step(options = {}) {
 
   // 2. 체크포인트 로드
   let cp = null;
-  if (checkpointsDir) {
-    const cpPath = path.resolve(checkpointsDir, site, `${track}.json`);
-    if (fs.existsSync(cpPath)) {
-      try {
-        cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));
-      } catch (e) {}
+  if (!isEphemeral) {
+    if (effectiveCheckpointsDir) {
+      const cpPath = path.resolve(effectiveCheckpointsDir, site, `${track}.json`);
+      if (fs.existsSync(cpPath)) {
+        try {
+          cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));
+        } catch (e) {}
+      }
+    } else {
+      cp = checkpointManager.getCheckpoint(site, track);
     }
-  } else {
-    cp = checkpointManager.getCheckpoint(site, track);
   }
 
   // 3. state.json 로드 또는 초기화
@@ -311,7 +318,8 @@ function step(options = {}) {
         track,
         runId,
         runsDir: baseRunsDir,
-        configPath
+        configPath: effectiveConfigPath,
+        registryPath: config.registryPath || undefined
       });
       const counts = filterRes.counts || {};
       state.counters.dupSkipped += (counts.skipRegistry || 0) + (counts.skipNotion || 0) + (counts.skipDup || 0);
@@ -454,7 +462,9 @@ function step(options = {}) {
       updatedAt: getKstIsoString()
     };
 
-    fs.writeFileSync(path.resolve(trackDir, 'proposed_checkpoint.json'), JSON.stringify(proposed, null, 2), 'utf8');
+    if (!isEphemeral) {
+      fs.writeFileSync(path.resolve(trackDir, 'proposed_checkpoint.json'), JSON.stringify(proposed, null, 2), 'utf8');
+    }
   }
 
   // state.json 저장

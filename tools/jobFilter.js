@@ -97,8 +97,10 @@ function classify(items, options = {}) {
   const config = loadConfig(configPath);
   const suspectThreshold = typeof config.suspectSimilarity === 'number' ? config.suspectSimilarity : 0.7;
 
-  const regData = registry.load(registryPath);
-  const notionJobs = loadNotionCache(cachePath);
+  const actualRegistryPath = registryPath || (config && config.registryPath) || undefined;
+  const actualCachePath = cachePath || (config && config.cachePath) || undefined;
+  const regData = registry.load(actualRegistryPath);
+  const notionJobs = loadNotionCache(actualCachePath);
 
   const baseRunsDir = runsDir ? path.resolve(runsDir) : path.resolve(__dirname, '..', 'data', 'runs');
   const queuePath = runId ? path.join(baseRunsDir, runId, 'review_queue.json') : null;

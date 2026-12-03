@@ -8,31 +8,37 @@ const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const CONFIG_PATH = path.resolve(__dirname, '..', 'config', 'pipeline.json');
 const LEASE_DURATION_MS = 30 * 60 * 1000; // 30분
 
-// 허용 enum 목록 (pipeline-spec.md 섹션 5 기준)
+// 허용 enum 목록 (pipeline-spec.md 섹션 5 및 IT 전 직군 확장 기준)
 const ALLOWED_JOB_CATEGORIES = new Set([
-  '프론트엔드', '풀스택', '웹개발', '소프트웨어', '시스템엔지니어', 'SW개발', '백엔드', '앱개발'
+  '프론트엔드', '프론트엔드 개발자', '풀스택', '풀스택 개발자', 'AI 풀스택 개발자',
+  '웹개발', '웹 개발', '소프트웨어', 'SW개발', 'SW엔지니어', '애플리케이션 개발자',
+  '시스템엔지니어', '백엔드', '백엔드 개발자', '앱개발', '모바일/앱 개발',
+  '데이터', '데이터 엔지니어', '데이터 분석가', 'AI/ML', 'AI 개발자',
+  '클라우드/DevOps', '정보보안', 'QA', 'DBA', '게임개발', '임베디드',
+  '웹 기획', 'PM/기획', '퍼블리셔'
 ]);
 const ALLOWED_EXPERIENCE_LEVELS = new Set([
-  '신입', '경력무관', '신입/경력'
+  '신입', '경력무관', '신입/경력', '3년 미만', '1년+', '3년+', '5년이하 (신입가능)', '5년+'
 ]);
 const ALLOWED_EMPLOYMENT_TYPES = new Set([
-  '정규직', '계약직', '인턴', '전환형 인턴', '채용연계형 인턴', '체험형 인턴'
+  '정규직', '계약직', '인턴', '전환형 인턴', '채용연계형 인턴', '체험형 인턴', '일경험', '채용연계형 교육과정'
 ]);
 const ALLOWED_COMPANY_SCALES = new Set([
-  '스타트업', '중소기업', '중견기업', '대기업', '공기업', '외국계기업', '대기업계열사', '벤처기업'
+  '스타트업', '중소기업', '중견기업', '대기업', '공기업', '외국계기업', '대기업계열사', '벤처기업', '코스닥 상장 중소'
 ]);
 const ALLOWED_INDUSTRIES = new Set([
   'IT/소프트웨어', '핀테크', '커머스', '이커머스', '게임', 'B2B / SaaS', '클라우드/인프라',
   'AI', '데이터 분석', '헬스케어', '블록체인', '모빌리티', '엔터테이먼트', '미디어/엔터테인먼트',
-  'SNS', '에듀테크', '스마트팩토리', 'O2O/플랫폼', '금융권', '제조업', '제조·화학', '호텔/레저', '기타 서비스업'
+  'SNS', '에듀테크', '스마트팩토리', 'O2O/플랫폼', '금융권', '제조업', '제조·화학', '호텔/레저',
+  'IT/웹통신', 'IT·웹·통신', '전문·디자인', '제조', '기타 서비스업'
 ]);
 const ALLOWED_PROCESS_STAGES = new Set([
-  '서류전형', '코딩테스트', '과제테스트', '직무면접', '컬쳐핏면접', '임직원면접', '최종합격',
-  '임원면접', '인적성 검사', '사전과제', 'AI역량검사', '실무면접'
+  '서류전형', '코딩테스트', '과제테스트', '직무면접', '컬쳐핏면접', '임직원면접', '임직원 면접', '최종합격',
+  '임원면접', '인적성 검사', '사전과제', 'AI역량검사', 'AI면접', '실무면접', '면접', '라이브코딩', '처우협의'
 ]);
 const ALLOWED_REASON_CODES = new Set([
   'EXPERIENCE_REQUIRED', 'PUBLISHER_ONLY', 'BACKEND_ONLY_TRACK2', 'NOT_IT_ROLE',
-  'COMPANY_SCALE_MISMATCH', 'CLOSED', 'DUPLICATE_CONFIRMED', 'OTHER'
+  'COMPANY_SCALE_MISMATCH', 'CUSTOM_CRITERIA_MISMATCH', 'CLOSED', 'DUPLICATE_CONFIRMED', 'OTHER'
 ]);
 
 function getKstIsoString(date = new Date()) {
@@ -176,7 +182,7 @@ function getNextBatch(options = {}) {
 /**
  * 심사 결과 스키마 검증
  */
-function validateReviewItem(item, queueKeyMap, completedKeys) {
+function validateReviewItem(item, queueKeyMap, completedKeys, extraAllowedCategories = []) {
   const errors = [];
 
   if (!item || typeof item !== 'object') {
@@ -229,7 +235,8 @@ function validateReviewItem(item, queueKeyMap, completedKeys) {
     }
 
     // jobCategory
-    if (job.jobCategory && !ALLOWED_JOB_CATEGORIES.has(job.jobCategory)) {
+    const extraSet = Array.isArray(extraAllowedCategories) ? new Set(extraAllowedCategories) : new Set();
+    if (job.jobCategory && !ALLOWED_JOB_CATEGORIES.has(job.jobCategory) && !extraSet.has(job.jobCategory)) {
       errors.push(`jobCategory 옵션이 유효하지 않습니다: ${job.jobCategory}`);
     }
 
@@ -312,6 +319,18 @@ function submitReview(options = {}) {
   const queuePath = path.resolve(runDir, 'review_queue.json');
   const resultsPath = path.resolve(runDir, 'results.jsonl');
 
+  let customCfg = null;
+  const customCfgPath = path.resolve(runDir, 'pipeline_custom.json');
+  if (fs.existsSync(customCfgPath)) {
+    try {
+      customCfg = JSON.parse(fs.readFileSync(customCfgPath, 'utf8'));
+    } catch (e) {}
+  }
+  const effectiveRegistryPath = registryPath || (customCfg && customCfg.registryPath) || undefined;
+  const extraAllowedCategories = (customCfg && Array.isArray(customCfg.allowedJobCategories))
+    ? customCfg.allowedJobCategories
+    : [];
+
   if (!fs.existsSync(inputPath)) {
     throw new Error(`입력 파일을 찾을 수 없습니다: ${inputPath}`);
   }
@@ -344,7 +363,7 @@ function submitReview(options = {}) {
   const failedItems = [];
 
   for (const item of inputItems) {
-    const errors = validateReviewItem(item, queueKeyMap, completedKeys);
+    const errors = validateReviewItem(item, queueKeyMap, completedKeys, extraAllowedCategories);
     if (errors.length > 0) {
       failedItems.push({ jobKey: item ? item.jobKey : null, errors });
     } else {
@@ -365,7 +384,7 @@ function submitReview(options = {}) {
     fs.appendFileSync(resultsPath, linesToAppend, 'utf8');
 
     // 레지스트리 갱신
-    const regData = registry.load(registryPath);
+    const regData = registry.load(effectiveRegistryPath);
     for (const record of passedRecords) {
       const queueItem = queueKeyMap.get(record.jobKey) || {};
       const site = record.site || queueItem.site || (record.jobKey.includes(':') ? record.jobKey.split(':')[0] : 'unknown');
@@ -384,7 +403,7 @@ function submitReview(options = {}) {
           position: job.position,
           runId,
           updatedAt: getKstIsoString()
-        }, registryPath);
+        }, effectiveRegistryPath);
       } else if (record.verdict === 'reject') {
         registry.upsert(record.jobKey, {
           verdict: 'rejected',
@@ -399,10 +418,10 @@ function submitReview(options = {}) {
           reason: record.reason || null,
           runId,
           updatedAt: getKstIsoString()
-        }, registryPath);
+        }, effectiveRegistryPath);
       }
     }
-    registry.save(registryPath);
+    registry.save(effectiveRegistryPath);
   }
 
   return {
