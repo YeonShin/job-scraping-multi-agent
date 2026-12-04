@@ -260,7 +260,10 @@ function loadPublishedJobs(summaryPath, summary) {
   if (Array.isArray(summary.publishedJobs)) return summary.publishedJobs;
   const dir = path.dirname(path.resolve(summaryPath));
   const pr = readJsonIfExists(path.join(dir, 'publish_result.json'));
-  if (!pr || !Array.isArray(pr.published)) return [];
+  if (!pr) return [];
+  // 신규 규격: publishedJobs 배열 / 구 규격: published 배열 (published 가 숫자면 무시)
+  if (Array.isArray(pr.publishedJobs)) pr.published = pr.publishedJobs;
+  if (!Array.isArray(pr.published)) return [];
   const deadlines = {};
   for (const r of readJsonlIfExists(path.join(dir, 'results.jsonl'))) {
     if (r.job && r.jobKey && r.job.deadline) deadlines[r.jobKey] = r.job.deadline;
@@ -284,7 +287,25 @@ function trackValue(t) {
   ].join('\n');
 }
 
-function buildReportPayloads(summary, publishedJobs = []) {
+/**
+ * 두 번째 알림: 노션에 등록된 공고 제목 + 노션 URL 목록
+ * 등록 공고가 없으면 빈 배열(전송 생략)을 반환합니다.
+ */
+function buildPublishedListPayloads(summary, publishedJobs = []) {
+  if (!publishedJobs || publishedJobs.length === 0) return [];
+  const profileLine = summary.profileId
+    ? ` | 세션: **[${summary.profileId}] ${summary.profileName || ''}**`
+    : '';
+  return packEmbeds({
+    title: '🏢 노션 등록 공고 목록',
+    description: `실행 ID: \`${summary.runId || '-'}\` | 등록 **${publishedJobs.length}건**${profileLine}`,
+    color: 5793266,
+    footerText: 'Antigravity Multi-Agent System | 노션 채용 관리 DB 연동',
+    fields: jobListFields(publishedJobs, '✨ 등록된 공고')
+  });
+}
+
+function buildReportPayloads(summary) {
   const total = summary.total || {};
   const published = total.published || 0;
   const failed = total.failed || 0;
@@ -294,12 +315,15 @@ function buildReportPayloads(summary, publishedJobs = []) {
   for (const [name, t] of Object.entries(summary.tracks || {})) {
     fields.push({ name: `🔎 ${name}`, value: trackValue(t), inline: false });
   }
-  fields.push(...jobListFields(publishedJobs));
 
   const color = failed > 0 && published === 0 ? 15158332 : published > 0 ? 5793266 : 10066329;
+  const profileLine = summary.profileId
+    ? `\n세션: **[${summary.profileId}] ${summary.profileName || ''}**`
+    : (summary.profileName ? `\n세션: **${summary.profileName}**` : '');
+  const queryLine = summary.querySummary ? `\n조건: ${summary.querySummary}` : '';
   return packEmbeds({
     title: '🌅 채용공고 수집 완료 리포트',
-    description: `실행 ID: \`${summary.runId || '-'}\` | 신규 등록 **${published}건**${published === 0 ? ' (등록 0건)' : ''}`,
+    description: `실행 ID: \`${summary.runId || '-'}\` | 신규 등록 **${published}건**${published === 0 ? ' (등록 0건)' : ''}${profileLine}${queryLine}`,
     color,
     footerText: 'Antigravity Multi-Agent System | 노션 채용 관리 DB 연동',
     fields
@@ -309,7 +333,10 @@ function buildReportPayloads(summary, publishedJobs = []) {
 async function sendDiscordSummaryReport(summaryPath) {
   const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
   const jobs = loadPublishedJobs(summaryPath, summary);
-  const ok = await postAll(buildReportPayloads(summary, jobs));
+  // 1) 리포트 → 2) 등록 공고 목록(노션 URL) 순서로 전송
+  const reportOk = await postAll(buildReportPayloads(summary));
+  const listOk = await postAll(buildPublishedListPayloads(summary, jobs));
+  const ok = reportOk && listOk;
   if (ok) {
     try {
       const dir = path.dirname(path.resolve(summaryPath));
@@ -330,8 +357,10 @@ async function sendDiscordSummaryReport(summaryPath) {
 // --single <publish_result.json>
 // ---------------------------------------------------------------------------
 function buildSinglePayload(result) {
-  const pub = (result.published || [])[0];
-  const fail = (result.failed || [])[0];
+  const pubList = Array.isArray(result.publishedJobs) ? result.publishedJobs : (Array.isArray(result.published) ? result.published : []);
+  const failList = Array.isArray(result.failedJobs) ? result.failedJobs : (Array.isArray(result.failed) ? result.failed : []);
+  const pub = pubList[0];
+  const fail = failList[0];
   const fields = [];
   if (pub) {
     fields.push({ name: '🏢 기업 / 직무', value: `**${pub.company}** — ${pub.position}`.slice(0, FIELD_VALUE_LIMIT), inline: false });
@@ -403,6 +432,7 @@ module.exports = {
   sendDiscordSummaryReport,
   sendDiscordSingleReport,
   buildReportPayloads,
+  buildPublishedListPayloads,
   buildSinglePayload,
   postWebhook,
   kstIso,

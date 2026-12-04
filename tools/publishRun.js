@@ -401,20 +401,34 @@ async function runPublish(options = {}) {
   const runDir = path.resolve(baseRunsDir, runId);
   fs.mkdirSync(runDir, { recursive: true });
 
+  let customCfg = null;
+  let customPlan = null;
+  const customCfgPath = path.resolve(runDir, 'pipeline_custom.json');
+  const customPlanPath = path.resolve(runDir, 'custom_plan.json');
+  if (fs.existsSync(customCfgPath)) {
+    try { customCfg = JSON.parse(fs.readFileSync(customCfgPath, 'utf8')); } catch (e) {}
+  }
+  if (fs.existsSync(customPlanPath)) {
+    try { customPlan = JSON.parse(fs.readFileSync(customPlanPath, 'utf8')); } catch (e) {}
+  }
+
+  const effectiveRegistryPath = registryPath || (customCfg && customCfg.registryPath) || undefined;
+  const effectiveRetryPath = retryPath || (customCfg && customCfg.retryPath) || undefined;
+
   const publisherFn = customPublisher || publishJob;
-  const actualRetryPath = retryPath ? path.resolve(retryPath) : DEFAULT_RETRY_PATH;
+  const actualRetryPath = effectiveRetryPath ? path.resolve(effectiveRetryPath) : DEFAULT_RETRY_PATH;
 
   log(`[publishRun] 실행 시작 (runId: ${runId}, dryRun: ${dryRun})`);
 
   // 1. 등록 대상 수집
-  const candidates = collectCandidates(runId, baseRunsDir, retryPath, registryPath);
+  const candidates = collectCandidates(runId, baseRunsDir, effectiveRetryPath, effectiveRegistryPath);
   log(`[publishRun] 등록 후보 수집 완료: 총 ${candidates.length}건`);
 
   // 2. 노션 캐시 재조회
   const notionCache = await getLatestNotionCache(cachePath, dryRun, customFetcher);
 
   // 3. 교차 중복 제거 및 재오픈 판정
-  const { toPublish, duplicateRejects } = deduplicateAndFilter(candidates, notionCache, registryPath);
+  const { toPublish, duplicateRejects } = deduplicateAndFilter(candidates, notionCache, effectiveRegistryPath);
   log(`[publishRun] 중복 제거 완료: 등록 대상 ${toPublish.length}건, 제외 ${duplicateRejects.length}건`);
 
   const trackPublishCounts = {};
@@ -434,7 +448,12 @@ async function runPublish(options = {}) {
       if (item.isReopen) trackPublishCounts[tKey].reopened++;
     }
 
-    const summary = generateSummary(runId, baseRunsDir, { published: toPublish.length, reopened: 0, failed: 0 }, trackPublishCounts);
+    const summary = {
+      ...generateSummary(runId, baseRunsDir, { published: toPublish.length, reopened: 0, failed: 0 }, trackPublishCounts),
+      ...(customCfg && customCfg.profileId ? { profileId: customCfg.profileId } : {}),
+      ...(customCfg && customCfg.profileName ? { profileName: customCfg.profileName } : {}),
+      ...(customPlan && customPlan.querySummary ? { querySummary: customPlan.querySummary } : {})
+    };
     console.log('\n--- [DRY-RUN] 등록 예정 목록 (' + toPublish.length + '건) ---');
     for (const item of toPublish) {
       console.log(`• [${item.site}_${item.track}] ${item.job.company} - ${item.job.position} (${item.jobKey})${item.isReopen ? ' [재오픈]' : ''}`);
@@ -459,6 +478,7 @@ async function runPublish(options = {}) {
   let failedCount = 0;
   const successfulKeys = new Set();
   const failedItems = [];
+  const publishedJobs = [];
 
   for (let i = 0; i < toPublish.length; i++) {
     const item = toPublish[i];
@@ -475,6 +495,15 @@ async function runPublish(options = {}) {
         trackPublishCounts[tKey].reopened++;
       }
       successfulKeys.add(item.jobKey);
+      publishedJobs.push({
+        jobKey: item.jobKey,
+        company: item.job.company,
+        position: item.job.position,
+        url: item.job.url,
+        notionUrl: pubRes ? pubRes.notionUrl : null,
+        deadline: item.job.deadline || '',
+        isReopen: !!item.isReopen
+      });
 
       // 레지스트리 published 갱신
       registry.upsert(item.jobKey, {
@@ -489,7 +518,7 @@ async function runPublish(options = {}) {
         notionPageId: pubRes ? pubRes.pageId : null,
         runId,
         updatedAt: getKstIsoString()
-      }, registryPath);
+      }, effectiveRegistryPath);
     } catch (err) {
       logError(`[publishRun] ❌ 등록 실패 (${item.jobKey}):`, err.message);
       failedCount++;
@@ -508,7 +537,7 @@ async function runPublish(options = {}) {
         reason: err.message,
         runId,
         updatedAt: getKstIsoString()
-      }, registryPath);
+      }, effectiveRegistryPath);
 
       failedItems.push({
         jobKey: item.jobKey,
@@ -528,7 +557,7 @@ async function runPublish(options = {}) {
   }
 
   // 레지스트리 영구 저장
-  registry.save(registryPath);
+  registry.save(effectiveRegistryPath);
 
   // retry.jsonl 갱신 (성공한 키는 제거, 신규 실패건 추가)
   let retryEntries = [];
@@ -559,11 +588,18 @@ async function runPublish(options = {}) {
     reopened: reopenedCount,
     failed: failedCount,
     skippedDup: duplicateRejects.length,
-    publishedAt: getKstIsoString()
+    publishedAt: getKstIsoString(),
+    publishedJobs,
+    failedJobs: failedItems.map(f => ({ jobKey: f.jobKey, company: f.job.company, position: f.job.position, error: f.error }))
   };
   fs.writeFileSync(path.resolve(runDir, 'publish_result.json'), JSON.stringify(publishResult, null, 2), 'utf8');
 
-  const summary = generateSummary(runId, baseRunsDir, publishResult, trackPublishCounts);
+  const summary = {
+    ...generateSummary(runId, baseRunsDir, publishResult, trackPublishCounts),
+    ...(customCfg && customCfg.profileId ? { profileId: customCfg.profileId } : {}),
+    ...(customCfg && customCfg.profileName ? { profileName: customCfg.profileName } : {}),
+    ...(customPlan && customPlan.querySummary ? { querySummary: customPlan.querySummary } : {})
+  };
   fs.writeFileSync(path.resolve(runDir, 'summary.json'), JSON.stringify(summary, null, 2), 'utf8');
 
   log(`[publishRun] 완료: 성공 ${publishedCount}건 (재오픈 ${reopenedCount}건), 실패 ${failedCount}건, 중복제외 ${duplicateRejects.length}건`);
