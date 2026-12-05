@@ -139,6 +139,52 @@ flowchart TD
 
 ---
 
+## 🎯 [모드 C] 프로필(`ID + 이름`) 기반 맞춤 조건 탐색 프로토콜 (Custom Profile Scout)
+
+사용자가 트랙 1·2 외의 맞춤 조건(예: *"프론트엔드 신입 대기업만 조사해줘"*, *"`p-001` 다시 돌려줘"*, *"`프론트엔드 신입 조사` 실행해줘"*)을 요청할 때 작동하는 독립 파이프라인입니다 (`config/filters/` + `tools/queryBuilder.js` 활용):
+
+* **독립 네임스페이스 보장**: 각 프로필은 고유 `ID`(`p-001`, `p-002`...)와 `이름`을 가지며 `data/profiles/{id}_{이름}/` 아래에 전용 `checkpoints/`, `registry.json`, `retry.jsonl`을 독립 보관합니다. 정기 트랙 1·2를 절대 오염시키지 않으면서도, 같은 프로필 재실행 시 **이전 구간 스킵(`COVERED` / `JUMP_PAGE`)과 기심사 스킵을 그대로 재활용**합니다. (노션 중복만 공통 `data/cache/notion_jobs.json`으로 교차 차단)
+
+1. **[1단계] 프로필 확인 또는 생성 결정**:
+   * 기존 프로필 목록 조회: `node tools/queryBuilder.js list`
+   * **신규 조건 요청 시**: 사용자가 세션 이름을 지정하지 않았다면 직관적인 이름(예: `"프론트엔드 신입 대기업"`)으로 생성할지(또는 1회성 `ephemeral`로 실행할지) 확인하거나 지정된 이름으로 생성합니다.
+   * **이름으로 재실행 요청 시**: 동명 프로필이 2개 이상(`AMBIGUOUS_PROFILE_NAME`)이면 후보 `ID`와 조건 요약을 사용자에게 보여주고 실행할 `ID`를 확인받습니다.
+2. **[2단계] 세션 잠금 및 노션 캐시 동기화**:
+   ```bash
+   # runId 형식: custom-YYYYMMDD-HHmm
+   node tools/runLock.js acquire --run <runId>
+   node tools/notionJobFetcher.js --out data/cache/notion_jobs.json
+   ```
+3. **[3단계] 맞춤 실행 계획(`custom_plan.json`) 생성**:
+   ```bash
+   # (참고) 지원 소분류 검색 및 조립 미리보기
+   node tools/queryBuilder.js catalog --site saramin --search "보안"
+   node tools/queryBuilder.js preview --query '<조건JSON>'
+
+   # (a) 신규 프로필 생성 + 즉시 실행 바인딩
+   node tools/queryBuilder.js create --name "<세션이름>" --query '<조건JSON>' --run <runId>
+   # (b) 기존 프로필 재실행 (ID 우선 권장, 단건 이름도 가능)
+   node tools/queryBuilder.js init-run --id <profileId> --run <runId>
+   # (c) 저장 없는 1회성 조사
+   node tools/queryBuilder.js ephemeral --name "<임시이름>" --query '<조건JSON>' --run <runId>
+   ```
+   *(생성된 `data/runs/<runId>/custom_plan.json`에 플랫폼별 진입 URL/UI 셀렉터 및 동적 심사 기준이 기록되며, `pipeline_custom.json`에 프로필 전용 경로가 자동 설정됩니다)*
+4. **[4단계] 플랫폼별 수집 서브에이전트 위임 (`--track custom`)**:
+   - `custom_plan.json`의 `targets`에 포함된 플랫폼(`scout-saramin`, `scout-jobkorea`, `scout-wanted`)을 병렬 호출하되, 프롬프트에 **`data/runs/<runId>/custom_plan.json`의 `targets.<site>` 지침으로 진입하여 `--track custom` 루프만 수행하라**고 명시합니다.
+5. **[5단계] 심사 서브에이전트 투입 (`job-reviewer`)**:
+   - 모드 A와 동일하게 배치 단위(12건)로 `job-reviewer`를 투입합니다. 심사 에이전트는 `data/runs/<runId>/custom_plan.json`의 `reviewCriteria`를 우선 적용합니다 (원티드 등에서 **기업규모 파악 불가 시 탈락시키지 않고 `pass` 처리**).
+6. **[6단계] 노션 발행 · 프로필 체크포인트 커밋 · 리포트 · 잠금 해제**:
+   ```bash
+   node tools/publishRun.js --run <runId> --dry-run
+   node tools/publishRun.js --run <runId>
+   node tools/checkpointManager.js commit --run <runId>   # 프로필 전용 checkpoints/ 에 자동 커밋 (ephemeral 이면 자동 스킵)
+   node tools/discordNotifier.js --report data/runs/<runId>/summary.json
+   node tools/runLock.js release --run <runId>
+   ```
+   - 완료 후 사용자에게 발급/실행된 **`[p-XXX] 세션이름`**을 안내하여 다음에도 ID 또는 이름으로 즉시 재호출할 수 있게 브리핑합니다.
+
+---
+
 ## 🚨 장애 처리 및 디스코드 오류 알림 프로토콜
 
 파이프라인 실행 도중 처리되지 않은 예외나 치명적 오류가 발생하면 즉시 아래 명령으로 디스코드에 알림을 전송합니다:

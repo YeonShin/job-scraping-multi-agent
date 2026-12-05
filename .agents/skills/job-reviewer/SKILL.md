@@ -44,7 +44,13 @@ node tools/reviewQueue.js next --run <runId>
 
 ---
 
-### 3단계: [job-criteria.md](../../rules/job-criteria.md) 기준 엄격 판정
+### 3단계: [job-criteria.md](../../rules/job-criteria.md) (또는 `custom_plan.json`) 기준 엄격 판정
+
+> ⚡ **[모드 C 맞춤 조사 우선 확인]**: 작업을 시작하기 전 `data/runs/<runId>/custom_plan.json` 파일이 존재하는지 먼저 확인하십시오.
+> 파일이 존재한다면 고정 트랙 1·2 규칙(아래 4번 항목) 대신 **`custom_plan.json`의 `reviewCriteria`**를 최우선 적용합니다:
+> * **직무·고용형태·지역·필수키워드**: `reviewCriteria`에 지정된 조건과 명백히 맞지 않으면 `verdict: "reject"`, `reasonCode: "CUSTOM_CRITERIA_MISMATCH"`, `reason: "<불일치 사유>"`로 기록합니다.
+> * **기업규모 특례 (`unknownScalePolicy: "pass"`)**: `reviewCriteria.companyScale.enforced === true`일 때 명백히 대상 기업규모가 아닌 경우에만 `COMPANY_SCALE_MISMATCH`로 탈락시키며, **원티드 등 공고 본문·기업 표기만으로 기업규모를 특정할 수 없는 경우에는 탈락시키지 않고 합격(`verdict: "pass"`, `companyScale: null`) 처리**합니다.
+> * **경력 요건**: `reviewCriteria.career.rejectMinExperience === false` (예: 주니어 1~3년 조사)인 경우 지정된 `maxExperienceYears` 이하 요구 공고는 통과시킵니다.
 
 반드시 아래 우선순위 순서대로 판정합니다:
 

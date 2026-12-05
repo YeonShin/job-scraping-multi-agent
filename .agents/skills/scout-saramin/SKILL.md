@@ -22,10 +22,12 @@ description: >-
 
 ## 1. 플랫폼 필터 진입 URL
 
-* **트랙 1 (대기업·중견기업 SW개발 7개 직무 - 백엔드/서버, 앱, 웹, 프론트엔드, 유지보수, 퍼블리셔, SI)**:
+* **[모드 A] 트랙 1 (대기업·중견기업 SW개발 7개 직무 - 백엔드/서버, 앱, 웹, 프론트엔드, 유지보수, 퍼블리셔, SI)**:
   `https://www.saramin.co.kr/zf_user/jobs/list/job-category?cat_kewd=84%2C86%2C87%2C92%2C89%2C91%2C101&exp_cd=1&company_type=scale001%2Cscale002%2Cscale003&panel_type=&search_optional_item=y&search_done=y&panel_count=y&preview=y&page=1&sort=RD`
-* **트랙 2 (기업규모 무관 웹개발·프론트엔드)**:
+* **[모드 A] 트랙 2 (기업규모 무관 웹개발·프론트엔드)**:
   `https://www.saramin.co.kr/zf_user/jobs/list/job-category?cat_kewd=92%2C87&exp_cd=1&panel_type=&search_optional_item=y&search_done=y&panel_count=y&preview=y&page=1&sort=RD`
+* **[모드 C] 사용자 맞춤 조건 탐색 (`--track custom`)**:
+  `data/runs/<runId>/custom_plan.json` 파일이 존재하는 경우, 트랙 1·2를 수행하지 않고 **`custom_plan.json`의 `targets.saramin.url`**로 진입하여 단일 `custom` 트랙 루프(`--track custom`)만 수행합니다. (`scanController.js`는 `pipeline_custom.json`을 자동으로 읽어 프로필 체크포인트와 필터 검증을 처리합니다.)
 
 ---
 

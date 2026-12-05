@@ -38,6 +38,14 @@ description: >-
 3. **기업 형태 (Company Type)**: **선택하지 않음** (기업규모 무관)
 4. **검색 및 정렬**: `선택된 조건 검색하기` 버튼 클릭 ➔ 정렬을 기본 `추천순`에서 `등록일순`으로 변경
 
+### [모드 C] 사용자 맞춤 조건 탐색 (`--track custom`)
+`data/runs/<runId>/custom_plan.json` 파일이 존재하는 경우 트랙 1·2 대신 **`custom_plan.json`의 `targets.jobkorea.uiSteps`** 명세를 그대로 따라 클릭한 뒤 단일 `custom` 트랙(`--track custom`) 루프만 수행합니다:
+1. **직무(`duties`)**: 각 항목의 대분류(`label[for="<step1Id>"]`) 클릭 후 세부 직무(`label[for="<id>"]`) 체크
+2. **경력(`careers`) / 기업형태(`companyTypes`) / 고용형태(`jobTypes`) / 학력(`edus`)**: 지정된 배열이 있을 때만 각 `label[for="<id>"]` 체크 (빈 배열이면 선택하지 않음)
+3. **근무지역(`locations`)**: 지정된 항목이 있을 때만 근무지역 탭에서 해당 시·도(`label[for="<step1Id>"]`) 선택 후 `input[name="district"][value="<districtValue>"]` 체크
+4. **키워드(`includeKeyword` / `excludeKeyword`)**: 값이 존재할 때 `#sortTab`(`1` 포함 / `2` 제외) 선택 후 `#lb_exceptWord` 입력
+5. **검색 및 정렬**: `#dev-btn-search`(`선택된 조건 검색하기`) 클릭 ➔ `#orderTab`을 `등록일순`(`value="2"`)으로 변경
+
 ---
 
 ## 2. 수집 및 scanController 연동 루프

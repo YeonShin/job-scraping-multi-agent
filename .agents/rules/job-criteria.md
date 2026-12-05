@@ -105,7 +105,8 @@
 | `PUBLISHER_ONLY` | 퍼블리셔 전담 포지션 |
 | `BACKEND_ONLY_TRACK2` | 트랙2 공고인데 순수 백엔드 |
 | `NOT_IT_ROLE` | IT/SW 직무가 아님 (트랙1) |
-| `COMPANY_SCALE_MISMATCH` | 트랙1인데 기업 규모가 대상 범위 밖 |
+| `COMPANY_SCALE_MISMATCH` | 트랙1 또는 커스텀 조건에서 대상 기업 규모 범위 밖임이 명확히 확인됨 |
+| `CUSTOM_CRITERIA_MISMATCH` | 모드 C(맞춤 조사)에서 사용자가 지정한 직무·고용형태·지역·필수키워드 조건과 불일치 |
 | `CLOSED` | 이미 마감된 공고 |
 | `DUPLICATE_CONFIRMED` | 심사 중 중복으로 확정 |
 | `OTHER` | 위에 해당하지 않음. **`reason` 사유 텍스트 필수** |
@@ -114,5 +115,17 @@
 1. `CLOSED` 여부
 2. 경력 요건 (`EXPERIENCE_REQUIRED`)
 3. 퍼블리셔 전담 (`PUBLISHER_ONLY`)
-4. 트랙별 직무·기업규모 (`NOT_IT_ROLE`, `COMPANY_SCALE_MISMATCH`, `BACKEND_ONLY_TRACK2`)
+4. 트랙별 직무·기업규모 (`NOT_IT_ROLE`, `COMPANY_SCALE_MISMATCH`, `BACKEND_ONLY_TRACK2`, `CUSTOM_CRITERIA_MISMATCH`)
 5. 중복 확정 (`DUPLICATE_CONFIRMED`)
+
+---
+
+## 7. [모드 C] 사용자 맞춤 프로필 조사 기준 (`custom_plan.json` 우선 규칙)
+
+실행 디렉터리에 `data/runs/{runId}/custom_plan.json`이 존재하는 경우(모드 C), 위의 고정 트랙 1·2 조건 대신 **`custom_plan.json`의 `targets`(수집 진입 경로)와 `reviewCriteria`(동적 심사 기준)**를 적용합니다.
+
+1. **수집 필터 적용**: [`config/filters/`](../../config/filters/) 및 `tools/queryBuilder.js`가 생성한 플랫폼별 URL/UI 셀렉터로만 진입하며, 트랙 식별자는 `custom`으로 통일합니다.
+2. **원티드 기업규모 심사 특례 (`unknownScalePolicy: "pass"`)**:
+   * 원티드 목록 수집 시에는 기업규모 필터를 걸지 않고 수집합니다.
+   * 심사(`job-reviewer`) 단계에서 목표 기업규모(`reviewCriteria.companyScale`)를 검사하되, **공고 본문이나 기업 표기만으로 기업규모를 명확히 판별할 수 없는 경우에는 탈락시키지 않고 합격(`verdict: "pass"`, `companyScale: null`) 처리**합니다. (명백히 대상 기업규모가 아닌 것으로 확인될 때만 `COMPANY_SCALE_MISMATCH`로 탈락)
+3. **기존 트랙과의 독립성**: 각 맞춤 프로필(`data/profiles/{id}_{name}/`)은 전용 체크포인트와 레지스트리를 사용하며, 타 트랙·프로필과는 오직 노션 기등록 캐시(`data/cache/notion_jobs.json`)로만 중복 등록을 교차 차단합니다.

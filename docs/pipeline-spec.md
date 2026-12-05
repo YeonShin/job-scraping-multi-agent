@@ -44,8 +44,12 @@
 | `data/cache/notion_jobs.json` | 노션 캐시 (fetcher가 생성) |
 | `data/registry.json` | 처리 이력 레지스트리 (published / rejected / failed) |
 | `data/retry.jsonl` | 등록 실패 재시도 큐 |
-| `data/checkpoints/{site}/{track}.json` | 체크포인트 (원티드도 `track2.json`으로 통일) |
-| `data/runs/{runId}/` | 실행 단위 디렉터리. `runId` = KST `YYYYMMDD-HHmm` |
+| `data/checkpoints/{site}/{track}.json` | 정기 트랙 체크포인트 (원티드도 `track2.json`으로 통일) |
+| `data/profiles/index.json` | [모드 C] 사용자 맞춤 프로필 인덱스 (`id`, `name`, `dirName`, `querySummary`) |
+| `data/profiles/{id}_{name}/` | [모드 C] 프로필 전용 저장소 (`profile.json`, `registry.json`, `retry.jsonl`, `checkpoints/{site}/custom.json`) |
+| `data/runs/{runId}/` | 실행 단위 디렉터리. `runId` = KST `YYYYMMDD-HHmm` (모드 C: `custom-YYYYMMDD-HHmm`) |
+| `data/runs/{runId}/custom_plan.json` | [모드 C] `queryBuilder.js`가 생성한 플랫폼별 진입 URL/셀렉터 및 동적 심사 기준 |
+| `data/runs/{runId}/pipeline_custom.json` | [모드 C] 해당 실행에 바인딩된 프로필 전용 경로(`checkpointsDir`, `registryPath`, `retryPath`) 및 상한 설정 |
 | `data/runs/{runId}/{site}_{track}/page_{n}.json` | 목록 추출 결과 |
 | `data/runs/{runId}/{site}_{track}/state.json` | scanController 상태 |
 | `data/runs/{runId}/{site}_{track}/proposed_checkpoint.json` | 확정 전 체크포인트 |
@@ -53,7 +57,8 @@
 | `data/runs/{runId}/results.jsonl` | 심사 결과 (1건당 1줄, 즉시 추가) |
 | `data/runs/{runId}/publish_result.json` | 발행 결과 |
 | `data/runs/{runId}/summary.json` | 실행 요약 |
-| `config/pipeline.json` | 상한값 등 설정 |
+| `config/pipeline.json` | 상한값 등 기본 설정 |
+| `config/filters/*.json` | [모드 C] 공통(`common.json`) 및 플랫폼별(`saramin.json`, `wanted.json`, `jobkorea.json`) 필터 카탈로그 |
 | `config/company-aliases.json` | 회사명 별칭표 |
 
 ## 4. 스키마

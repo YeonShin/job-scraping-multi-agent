@@ -21,11 +21,13 @@ description: >-
 
 ---
 
-## 1. 플랫폼 진입 URL (트랙 2 전용)
+## 1. 플랫폼 진입 URL
 
-* **조건**: 개발 직군(`518`), 프론트엔드(`669`), 웹 개발자(`873`), 신입(`years=0`), 최신순 (`job_sort=job.latest_order`)
-* **공식 탐색 URL**:
+* **[모드 A] 트랙 2 기본 조건**: 개발 직군(`518`), 프론트엔드(`669`), 웹 개발자(`873`), 신입(`years=0`), 최신순 (`job_sort=job.latest_order`)
+* **[모드 A] 공식 탐색 URL**:
   `https://www.wanted.co.kr/wdlist/518?country=kr&job_sort=job.latest_order&years=0&locations=all&selected=669&selected=873`
+* **[모드 C] 사용자 맞춤 조건 탐색 (`--track custom`)**:
+  `data/runs/<runId>/custom_plan.json` 파일이 존재하는 경우, **`custom_plan.json`의 `targets.wanted.url`**로 진입하며 저장 폴더 및 `--track` 인자를 `wanted_custom` / `--track custom`으로 지정하여 수행합니다. (비로그인 제약을 유발하는 기술스택 모달이나 기업규모 필터는 절대 임의로 클릭하지 마십시오.)
 * **타깃 컨테이너**: `ul[data-cy="job-list"]` 내부 카드 링크 `a[href*="/wd/"]`
 
 ---
